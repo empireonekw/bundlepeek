@@ -21,11 +21,11 @@ export const store = {
   whatsapp: '+92 327 9100000',
   supportHours: 'Monday–Saturday, 10am–6pm (PKT)',
   address: {
-    line1: 'Office 00, Example Plaza', // ⚠️ PLACEHOLDER — replace with your real business address
-    line2: 'Main Boulevard, Gulberg III',
+    line1: 'Near Hamzaib Productions',
+    line2: 'Johar Town',
     city: 'Lahore',
     region: 'Punjab',
-    postalCode: '54000',
+    postalCode: '54782',
     country: 'Pakistan',
   },
   jurisdiction: 'Lahore', // courts for disputes
