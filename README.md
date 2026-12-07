@@ -1,4 +1,4 @@
-# BundlePeek: MERN + TypeScript E-commerce Store (PayFast Pakistan)
+# BundlePeak: MERN + TypeScript E-commerce Store (PayFast Pakistan)
 
 A complete online store for Pakistan: **MongoDB · Express · React · Node**, written fully in **TypeScript**, with **PayFast (APPS, gopayfast.com)** hosted checkout, an admin dashboard, and the policy pages PayFast's merchant review looks for.
 
@@ -63,11 +63,11 @@ To go live:
    PAYFAST_MODE=sandbox
    PAYFAST_MERCHANT_ID=your-id
    PAYFAST_SECURED_KEY=your-key
-   PAYFAST_MERCHANT_NAME=BundlePeek
+   PAYFAST_MERCHANT_NAME=BundlePeak
    ```
 3. Give PayFast these URLs if they ask (replace the domain with yours):
-   - Success / failure return URL: `https://bundlepeek.com/api/payfast/return`
-   - IPN / checkout notification URL: `https://bundlepeek.com/api/payfast/ipn`
+   - Success / failure return URL: `https://bundlepeak.com/api/payfast/return`
+   - IPN / checkout notification URL: `https://bundlepeak.com/api/payfast/ipn`
 4. Place a test order in sandbox mode. Once it's marked **paid** in /admin, switch to `PAYFAST_MODE=live` with your live credentials.
 
 > ⚠️ **Check against PayFast's integration guide.** PayFast's developer docs aren't public. This integration follows their standard hosted-checkout flow: `GetAccessToken` → `PostTransaction` form → `validation_hash = SHA256(basket_id|secured_key|merchant_id|err_code)`. The gateway URLs are in `.env` (`PAYFAST_SANDBOX_URL`, `PAYFAST_LIVE_URL`) and the fields are all in `server/src/utils/payfast.ts`. When PayFast sends your **Merchant Integration Guide**, compare it with that file and **always run a sandbox test first**.
@@ -78,7 +78,7 @@ To go live:
 
 Before you apply, check:
 
-- [ ] Site is live on **your own domain with HTTPS** (e.g. bundlepeek.com, not localhost).
+- [ ] Site is live on **your own domain with HTTPS** (e.g. bundlepeak.com, not localhost).
 - [ ] `client/src/config/store.ts` has your **real** business name, physical address, phone and email (the address there now is a **placeholder**), and they **match your PayFast application**. Add your NTN if you have one.
 - [ ] **Real products** with clear photos, descriptions and **PKR prices**. Remove the sample products.
 - [ ] The footer shows working links to Privacy Policy, Terms & Conditions, Return/Exchange/Refund Policy and Shipping & Delivery Policy.
@@ -100,7 +100,7 @@ Easiest option: **one server for everything**. Express serves the built React ap
   - `NODE_ENV=production`
   - `MONGO_URI`
   - `JWT_SECRET` (48+ random characters)
-  - `CLIENT_URL=https://bundlepeek.com`
+  - `CLIENT_URL=https://bundlepeak.com`
   - `PAYFAST_MODE=live`
   - `PAYFAST_MERCHANT_ID`
   - `PAYFAST_SECURED_KEY`

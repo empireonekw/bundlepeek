@@ -28,7 +28,7 @@ export const env = {
   PAYFAST_MODE: payfastMode(),
   PAYFAST_MERCHANT_ID: process.env.PAYFAST_MERCHANT_ID ?? '',
   PAYFAST_SECURED_KEY: process.env.PAYFAST_SECURED_KEY ?? '',
-  PAYFAST_MERCHANT_NAME: process.env.PAYFAST_MERCHANT_NAME ?? 'BundlePeek',
+  PAYFAST_MERCHANT_NAME: process.env.PAYFAST_MERCHANT_NAME ?? 'BundlePeak',
   PAYFAST_SANDBOX_URL: (process.env.PAYFAST_SANDBOX_URL ?? 'https://ipguat.apps.net.pk/Ecommerce/api/Transaction').replace(/\/$/, ''),
   PAYFAST_LIVE_URL: (process.env.PAYFAST_LIVE_URL ?? 'https://ipg1.apps.net.pk/Ecommerce/api/Transaction').replace(/\/$/, ''),
   CURRENCY: (process.env.CURRENCY ?? 'PKR').toUpperCase(),

@@ -8,15 +8,15 @@
  * Make sure these values are REAL and match your PayFast application exactly.
  */
 export const store = {
-  name: 'BundlePeek',
-  legalName: 'BundlePeek', // exact registered business / sole-proprietor name as in your PayFast application
+  name: 'BundlePeak',
+  legalName: 'BundlePeak', // exact registered business / sole-proprietor name as in your PayFast application
   ntn: '', // optional: your NTN (National Tax Number) — shown in the footer if filled
   tagline: 'Curated bundles. Honest prices. Delivered across Pakistan.',
   description:
-    'BundlePeek is an online store in Pakistan selling curated product bundles and everyday essentials — apparel, accessories, home goods and stationery — delivered to your door nationwide.',
-  domain: 'bundlepeek.com',
-  email: 'support@bundlepeek.com',
-  privacyEmail: 'privacy@bundlepeek.com',
+    'BundlePeak is an online store in Pakistan selling curated product bundles and everyday essentials — apparel, accessories, home goods and stationery — delivered to your door nationwide.',
+  domain: 'bundlepeak.com',
+  email: 'support@bundlepeak.com',
+  privacyEmail: 'privacy@bundlepeak.com',
   phone: '+92 300 0000000',
   whatsapp: '+92 300 0000000',
   supportHours: 'Monday–Saturday, 10am–6pm (PKT)',

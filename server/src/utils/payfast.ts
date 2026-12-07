@@ -92,7 +92,7 @@ export async function createCheckoutForm(input: {
     CUSTOMER_MOBILE_NO: input.customerMobile,
     CUSTOMER_EMAIL_ADDRESS: input.customerEmail,
     SIGNATURE: crypto.randomBytes(16).toString('hex'),
-    VERSION: 'BUNDLEPEEK-MERN-1.0',
+    VERSION: 'BUNDLEPEAK-MERN-1.0',
     TXNDESC: input.description.slice(0, 200),
     SUCCESS_URL: `${apiBase}/return`,
     FAILURE_URL: `${apiBase}/return`,
