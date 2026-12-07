@@ -14,6 +14,7 @@ import Admin from './pages/admin/Admin';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Faq from './pages/Faq';
+import SizeGuide from './pages/SizeGuide';
 import NotFound from './pages/NotFound';
 import PrivacyPolicy from './pages/legal/PrivacyPolicy';
 import Terms from './pages/legal/Terms';
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="about" element={<About />} />
         <Route path="faq" element={<Faq />} />
+        <Route path="size-guide" element={<SizeGuide />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
         <Route path="terms" element={<Terms />} />
         <Route path="refund-policy" element={<RefundPolicy />} />

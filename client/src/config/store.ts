@@ -11,17 +11,17 @@ export const store = {
   name: 'BundlePeak',
   legalName: 'BundlePeak', // exact registered business / sole-proprietor name as in your PayFast application
   ntn: '', // optional: your NTN (National Tax Number) — shown in the footer if filled
-  tagline: 'Curated bundles. Honest prices. Delivered across Pakistan.',
+  tagline: 'Pakistani fashion, delivered to your door.',
   description:
-    'BundlePeak is an online store in Pakistan selling curated product bundles and everyday essentials — apparel, accessories, home goods and stationery — delivered to your door nationwide.',
+    'BundlePeak is a Pakistani online clothing store selling women’s lawn, formal and ready-to-wear outfits, men’s shalwar kameez and kurtas, kids’ Eid wear and accessories, delivered nationwide.',
   domain: 'bundlepeak.com',
   email: 'support@bundlepeak.com',
   privacyEmail: 'privacy@bundlepeak.com',
-  phone: '+92 300 0000000',
-  whatsapp: '+92 300 0000000',
+  phone: '+92 300 0000000', // ⚠️ PLACEHOLDER — replace with your real number
+  whatsapp: '+92 300 0000000', // ⚠️ PLACEHOLDER
   supportHours: 'Monday–Saturday, 10am–6pm (PKT)',
   address: {
-    line1: 'Office 00, Example Plaza',
+    line1: 'Office 00, Example Plaza', // ⚠️ PLACEHOLDER — replace with your real business address
     line2: 'Main Boulevard, Gulberg III',
     city: 'Lahore',
     region: 'Punjab',
@@ -44,6 +44,9 @@ export const store = {
   minimumAge: 18,
   policiesLastUpdated: 'December 7, 2026',
 };
+
+/** True while any placeholder business detail is still in this file (shown as a warning in /admin). */
+export const hasPlaceholders = [store.phone, store.whatsapp, store.address.line1].some((v) => /0000000|Example Plaza/.test(v));
 
 export const fullAddress = [
   store.address.line1,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
+import PaymentBadges from '../components/PaymentBadges';
 import Spinner from '../components/Spinner';
 import { store } from '../config/store';
 import { useCart } from '../context/CartContext';
@@ -81,8 +82,10 @@ export default function ProductPage() {
         <ul className="perks">
           <li>🚚 Dispatched in {store.orderProcessingTime} · delivered nationwide · <Link to="/shipping-policy">Delivery info</Link></li>
           <li>↩️ {store.returnWindowDays}-day returns &amp; exchanges · <Link to="/refund-policy">Policy</Link></li>
+          <li>📏 Not sure about size? <Link to="/size-guide">See size guide</Link></li>
           <li>🔒 Secure payment via PayFast (cards, bank accounts, wallets)</li>
         </ul>
+        <PaymentBadges compact />
       </div>
     </div>
   );

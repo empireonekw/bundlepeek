@@ -29,6 +29,8 @@ export default function CheckoutSuccess() {
   if (error) return <div className="container narrow section"><p className="alert alert-error">{error}</p></div>;
   if (!order) return <Spinner />;
 
+  const itemCount = order.items.reduce((n, i) => n + i.quantity, 0);
+
   return (
     <div className="container narrow section">
       <div className="center">
@@ -40,10 +42,19 @@ export default function CheckoutSuccess() {
         </p>
       </div>
       <div className="card summary">
+        <div className="summary-row"><strong>Items ordered</strong><span className="muted">{itemCount} {itemCount === 1 ? 'item' : 'items'}</span></div>
         {order.items.map((i) => (
-          <div key={i.product} className="summary-row"><span>{i.name} × {i.quantity}</span><span>{money(i.price * i.quantity, order.currency)}</span></div>
+          <div key={i.product} className="order-line">
+            {i.image ? <img src={i.image} alt="" className="order-line-img" /> : <div className="order-line-img" />}
+            <div className="grow">
+              <div><strong>{i.name}</strong></div>
+              <div className="small muted">Qty: <strong className="qty-pill">{i.quantity}</strong> × {money(i.price, order.currency)}</div>
+            </div>
+            <strong>{money(i.price * i.quantity, order.currency)}</strong>
+          </div>
         ))}
-        <div className="summary-row"><span>Shipping</span><span>{order.shipping ? money(order.shipping, order.currency) : 'Free'}</span></div>
+        <div className="summary-row"><span>Subtotal</span><span>{money(order.subtotal, order.currency)}</span></div>
+        <div className="summary-row"><span>Delivery</span><span>{order.shipping ? money(order.shipping, order.currency) : 'Free'}</span></div>
         <div className="summary-row total"><span>Total paid</span><span>{money(order.total, order.currency)}</span></div>
       </div>
       <p className="center muted">

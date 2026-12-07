@@ -101,7 +101,7 @@ export default function AdminProducts() {
           <label>Stock<input required type="number" min="0" step="1" value={form.stock} onChange={set('stock')} /></label>
         </div>
         <label>
-          Image URLs (one per line, https://)
+          Images (one per line: https:// URL or a path like /products/name.jpg)
           <textarea rows={3} value={form.images} onChange={set('images')} placeholder="https://…" />
         </label>
         <label className="checkbox"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> <span>Active (visible in store)</span></label>

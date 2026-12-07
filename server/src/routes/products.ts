@@ -63,7 +63,8 @@ const productInput = z.object({
   description: z.string().trim().min(1).max(5000),
   price: z.number().int('Price must be in paisa (whole number)').min(100, 'Minimum price is Rs 1'),
   compareAtPrice: z.number().int().min(0).nullable().optional(),
-  images: z.array(z.url().max(1000)).max(10).default([]),
+  // https:// URL, or a path served by the site itself (e.g. /products/lawn-suit.jpg in client/public)
+  images: z.array(z.union([z.url().max(1000), z.string().regex(/^\/[\w\-./]+$/, 'Invalid image path')])).max(10).default([]),
   category: z.string().trim().min(1).max(60),
   stock: z.number().int().min(0),
   active: z.boolean().default(true),

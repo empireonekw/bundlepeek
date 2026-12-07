@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
+import PaymentBadges from '../components/PaymentBadges';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useConfig } from '../context/ConfigContext';
@@ -112,7 +113,7 @@ export default function Checkout() {
         <aside className="card summary">
           <h3>Order summary</h3>
           {items.map((i) => (
-            <div key={i.productId} className="summary-row small"><span>{i.name} × {i.quantity}</span><span>{money(i.price * i.quantity, config.currency)}</span></div>
+            <div key={i.productId} className="summary-row small"><span>{i.name} <span className="muted">· Qty {i.quantity}</span></span><span>{money(i.price * i.quantity, config.currency)}</span></div>
           ))}
           <div className="summary-row"><span>Subtotal</span><span>{money(subtotal, config.currency)}</span></div>
           <div className="summary-row"><span>Delivery</span><span>{shipping === 0 ? 'Free' : money(shipping, config.currency)}</span></div>
@@ -125,12 +126,15 @@ export default function Checkout() {
               <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.
             </span>
           </label>
-          {!config.paymentsEnabled && <p className="alert small">Online payments are not enabled yet (store owner: add your PayFast credentials).</p>}
+          {!config.paymentsEnabled && (
+            <p className="alert small">Online payment is temporarily unavailable. Please try again shortly or <Link to="/contact">contact us</Link> to place your order.</p>
+          )}
           {config.paymentMode === 'mock' && <p className="alert small">🧪 Test mode: you’ll see a fake PayFast page. No real payment is taken.</p>}
           <button className="btn btn-lg block" disabled={!agreed || loading || !config.paymentsEnabled}>
             {loading ? 'Redirecting to PayFast…' : `Pay ${money(subtotal + shipping, config.currency)} with PayFast`}
           </button>
           <p className="small muted center">🔒 You’ll complete payment on PayFast’s secure page by debit/credit card, bank account or mobile wallet.</p>
+          <PaymentBadges compact />
         </aside>
       </form>
     </div>
