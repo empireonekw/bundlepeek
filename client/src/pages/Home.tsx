@@ -14,9 +14,9 @@ const photo = (id: string, w = 600) => `https://images.unsplash.com/photo-${id}?
 
 const CATEGORIES = [
   { label: 'Lawn Suits', category: 'Lawn Suits', image: photo('1776436817748-f8e10a7e75b0') },
-  { label: 'Formal Suits', category: 'Formal Suits', image: photo('1767955694884-d4bf352c23c2') },
-  { label: 'Men’s Suits', category: "Men's Suits", image: photo('1770359993283-a2c2f386584e') },
-  { label: 'Kids Suits', category: 'Kids Suits', image: photo('1774438023077-d383f623b81c') },
+  { label: 'Embroidered & Formal', category: 'Embroidered & Formal Suits', image: photo('1773439878533-77383b20577c') },
+  { label: 'Ready-to-Wear', category: 'Ready-to-Wear Suits', image: photo('1745313452052-0e4e341f326c') },
+  { label: 'Men’s Suits', category: "Men's Kurta & Waistcoat Suits", image: photo('1767775498862-d4740ce574ce') },
 ];
 
 export default function Home() {

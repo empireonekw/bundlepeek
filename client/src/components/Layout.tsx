@@ -42,7 +42,7 @@ export default function Layout() {
           <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="Main">
             <NavLink to="/shop" end>Shop all</NavLink>
             <Link to={`/shop?category=${encodeURIComponent('Lawn Suits')}`}>Women</Link>
-            <Link to={`/shop?category=${encodeURIComponent("Men's Suits")}`}>Men</Link>
+            <Link to={`/shop?category=${encodeURIComponent("Men's Shalwar Kameez")}`}>Men</Link>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/contact">Contact</NavLink>
           </nav>

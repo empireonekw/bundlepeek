@@ -28,9 +28,11 @@ export default function Footer() {
         <div>
           <h4>Shop</h4>
           <Link to={`/shop?category=${encodeURIComponent('Lawn Suits')}`}>Lawn Suits</Link>
-          <Link to={`/shop?category=${encodeURIComponent('Formal Suits')}`}>Formal Suits</Link>
-          <Link to={`/shop?category=${encodeURIComponent("Men's Suits")}`}>Men’s Suits</Link>
-          <Link to="/shop?category=Kids%20Suits">Kids Suits</Link>
+          <Link to={`/shop?category=${encodeURIComponent('Embroidered & Formal Suits')}`}>Embroidered &amp; Formal</Link>
+          <Link to={`/shop?category=${encodeURIComponent('Cotton & Winter Suits')}`}>Cotton &amp; Winter</Link>
+          <Link to={`/shop?category=${encodeURIComponent('Ready-to-Wear Suits')}`}>Ready-to-Wear</Link>
+          <Link to={`/shop?category=${encodeURIComponent("Men's Shalwar Kameez")}`}>Men’s Shalwar Kameez</Link>
+          <Link to={`/shop?category=${encodeURIComponent("Men's Kurta & Waistcoat Suits")}`}>Men’s Kurta &amp; Waistcoat</Link>
           <Link to="/shop">All products</Link>
         </div>
         <div>
