@@ -5,41 +5,47 @@ import { Product } from './models/Product';
 import { User } from './models/User';
 import { slugify } from './utils/slug';
 
-const img = (slug: string) => `/products/${slug}.svg`; // illustrated placeholders in client/public/products
+/**
+ * Product photos: free Unsplash License images (commercial use allowed, no attribution required).
+ * Loaded from Unsplash's CDN. Replace with photos of YOUR real stock before going live.
+ * Credits: Raju Kumar, Subhra Jyoti Paul, Morni Saree, LA International MakeUp Academy, Muhammad Abdullah,
+ * Muneeb Malhotra, Muhammad Numan, Noor Alam, Tanmay Abhay Mahajan, Kushagrta Roy (all via unsplash.com).
+ */
+const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=900&h=1200&fit=crop&crop=faces,center&auto=format&q=80`;
 
-/** Slugs of the first (non-clothing) demo catalogue — removed automatically by `npm run seed`. */
+/** Products from earlier demo catalogues — removed automatically by `npm run seed`. */
 const OLD_SAMPLE_SLUGS = [
-  'velvet-bridal-lehenga-choli',
   'organic-cotton-tee', 'everyday-hoodie', 'canvas-tote-bag', 'ceramic-pour-over-set',
-  'soy-wax-candle', 'linen-notebook', 'brass-pen', 'wool-beanie',
+  'soy-wax-candle', 'linen-notebook', 'brass-pen', 'wool-beanie', 'velvet-bridal-lehenga-choli',
+  'cotton-block-print-kurti-stitched', 'men-s-embroidered-kurta-pajama-stitched', 'embroidered-chiffon-dupatta',
+  'handmade-peshawari-chappal', 'printed-lawn-2-piece-unstitched', 'chiffon-embroidered-formal-suit',
+  'khaddar-winter-3-piece-unstitched', 'men-s-wash-wear-shalwar-kameez', 'men-s-jamawar-waistcoat', 'kids-eid-kurta-shalwar-set',
 ];
 
-// Dummy catalogue of Pakistani clothing. Prices are in paisa (Rs × 100).
+// Dummy catalogue of Pakistani clothing. Prices are in paisa (Rs × 100). Names/colours match the photos.
 const SAMPLE_PRODUCTS = [
-  { name: 'Embroidered Lawn 3-Piece Suit (Unstitched)', image: 'lawn-3pc-embroidered', category: "Women's Lawn", price: 649900, compareAtPrice: 799900, stock: 40, featured: true,
-    description: 'Summer lawn suit with an embroidered front, printed back and sleeves, and a printed chiffon dupatta.\n\nShirt: 3 m embroidered lawn\nDupatta: 2.5 m printed chiffon\nTrouser: 2.5 m dyed cotton\n\nUnstitched. Colors may vary slightly due to photography.' },
-  { name: 'Printed Lawn 2-Piece (Unstitched)', image: 'printed-lawn-2pc', category: "Women's Lawn", price: 399900, stock: 60,
-    description: 'Digitally printed lawn shirt with a matching dyed cotton trouser. Breathable and light, ideal for everyday summer wear.\n\nShirt: 3 m printed lawn\nTrouser: 2.5 m dyed cotton\n\nUnstitched.' },
-  { name: 'Chiffon Embroidered Formal Suit', image: 'chiffon-formal-suit', category: "Women's Formal", price: 1299900, compareAtPrice: 1499900, stock: 15, featured: true,
-    description: 'Festive formal suit with an embroidered chiffon front, sequin work on the neckline and an embroidered organza dupatta. Perfect for weddings and Eid.\n\nShirt: embroidered chiffon with inner\nDupatta: 2.5 m organza\nTrouser: 2.5 m raw silk\n\nUnstitched.' },
-  { name: 'Embroidered Net Lehenga Choli (Stitched)', image: 'bridal-lehenga', category: "Women's Formal", price: 1899900, compareAtPrice: 2199900, stock: 8,
-    description: 'Ready-to-wear net lehenga with resham and sequin embroidery, a matching raw-silk choli and a bordered net dupatta. Ideal for mehndi, nikkah and wedding guests.\n\nSize: Medium (chest 38", lehenga length 42")\nIn stock, ships in 1–2 working days.' },
-  { name: 'Khaddar Winter 3-Piece (Unstitched)', image: 'khaddar-winter-3pc', category: "Women's Winter", price: 549900, stock: 35,
-    description: 'Warm khaddar suit with a printed shirt, a wool-blend shawl and a dyed khaddar trouser. Soft, thick fabric for winter.\n\nShirt: 3 m printed khaddar\nShawl: 2.25 m wool blend\nTrouser: 2.5 m dyed khaddar\n\nUnstitched.' },
-  { name: 'Cotton Block-Print Kurti (Stitched)', image: 'cotton-kurti', category: "Women's Pret", price: 249900, stock: 50, featured: true,
-    description: 'Ready-to-wear block-printed cotton kurti with a round neck and three-quarter sleeves.\n\nSize: Medium (chest 38", length 40")\nFabric: 100% cotton\nCare: hand wash cold, iron on reverse.' },
-  { name: "Men's Wash & Wear Shalwar Kameez", image: 'men-shalwar-kameez', category: "Men's Shalwar Kameez", price: 499900, stock: 45, featured: true,
-    description: 'Classic wash & wear suit that stays crisp all day and needs very little ironing.\n\nFabric: 4.5 m premium wash & wear\nColor: off-white\n\nUnstitched. Free tailoring tips included in the box.' },
-  { name: "Men's Embroidered Kurta Pajama (Stitched)", image: 'men-kurta-pajama', category: "Men's Kurta", price: 699900, stock: 25,
-    description: 'Stitched cotton kurta with self-embroidery on the collar and placket, plus a matching pajama. Great for Eid, Jummah and family events.\n\nSize: Medium (chest 42", kurta length 40")\nFabric: cotton-silk blend' },
-  { name: "Men's Jamawar Waistcoat", image: 'men-waistcoat', category: "Men's Kurta", price: 749900, compareAtPrice: 899900, stock: 20,
-    description: 'Tailored jamawar waistcoat (wasket) with a mandarin collar and gold-tone buttons. Wear it over a kurta or shalwar kameez for a formal look.\n\nSize: Medium (chest 40")\nLining: satin' },
-  { name: 'Kids Eid Kurta Shalwar Set', image: 'kids-eid-kurta', category: 'Kids', price: 299900, stock: 40, featured: true,
-    description: 'Comfortable cotton kurta shalwar set for boys with light embroidery on the collar.\n\nSize: 5–6 years\nFabric: soft cotton\nCare: machine wash cold.' },
-  { name: 'Embroidered Chiffon Dupatta', image: 'chiffon-dupatta', category: 'Accessories', price: 189900, stock: 70,
-    description: 'Lightweight chiffon dupatta with scattered embroidery and a lace border. Pairs with plain kurtis and suits.\n\nSize: 2.5 m × 1.1 m' },
-  { name: 'Handmade Peshawari Chappal', image: 'peshawari-chappal', category: 'Accessories', price: 349900, stock: 0,
-    description: 'Traditional handmade Peshawari chappal in genuine leather with a cushioned sole.\n\nSize: 42 (UK 8)' },
+  { name: 'Embroidered Lawn 3-Piece Suit (Unstitched)', image: '1776436817748-f8e10a7e75b0', category: "Women's Lawn", price: 649900, compareAtPrice: 799900, stock: 40, featured: true,
+    description: 'Pink summer lawn suit with an embroidered front, printed back and sleeves, and a matching dupatta.\n\nShirt: 3 m embroidered lawn\nDupatta: 2.5 m printed chiffon\nTrouser: 2.5 m dyed cotton\n\nUnstitched. Colour may vary slightly due to photography.' },
+  { name: 'Printed Lawn 2-Piece with Dupatta', image: '1759840278381-bf7d5e332050', category: "Women's Lawn", price: 449900, stock: 60,
+    description: 'Red lawn kurta with an embroidered neckline and a floral printed dupatta. Breathable and light, ideal for everyday summer wear.\n\nShirt: 3 m lawn\nDupatta: 2.5 m printed voile\n\nUnstitched.' },
+  { name: 'Embroidered Festive Formal Suit', image: '1767955694884-d4bf352c23c2', category: "Women's Formal", price: 1299900, compareAtPrice: 1499900, stock: 15, featured: true,
+    description: 'Mustard and maroon festive outfit with heavy embroidery and a bordered dupatta. Perfect for mehndi, weddings and Eid.\n\nShirt: embroidered with inner\nDupatta: 2.5 m bordered\nBottom: 2.5 m raw silk\n\nUnstitched.' },
+  { name: 'Embroidered Net Lehenga Choli (Stitched)', image: '1794893552686-6dcb717f20df', category: "Women's Formal", price: 1899900, compareAtPrice: 2199900, stock: 8, featured: true,
+    description: 'Ready-to-wear blush pink net lehenga with resham and sequin embroidery, a matching choli and an embroidered net dupatta. Ideal for nikkah and wedding guests.\n\nSize: Medium (chest 38", lehenga length 42")\nIn stock, ships in 1–2 working days.' },
+  { name: 'Winter Suit with Wool-Blend Shawl', image: '1694036317280-250d7ecce698', category: "Women's Winter", price: 549900, stock: 35,
+    description: 'Warm winter suit with a printed khaddar shirt and a soft blue wool-blend shawl.\n\nShirt: 3 m printed khaddar\nShawl: 2.25 m wool blend\nTrouser: 2.5 m dyed khaddar\n\nUnstitched.' },
+  { name: 'Grey Cotton Kurta with Embroidered Dupatta (Stitched)', image: '1773439878281-5aa23c34dcaa', category: "Women's Pret", price: 389900, stock: 50, featured: true,
+    description: 'Ready-to-wear grey cotton kurta and trouser with a black embroidered dupatta.\n\nSize: Medium (chest 38", length 40")\nFabric: 100% cotton\nCare: hand wash cold, iron on reverse.' },
+  { name: "Men's White Shalwar Kameez", image: '1734418040900-e964f84e8abb', category: "Men's Shalwar Kameez", price: 499900, stock: 45, featured: true,
+    description: 'Classic white wash & wear shalwar kameez that stays crisp all day and needs very little ironing.\n\nFabric: 4.5 m premium wash & wear\n\nUnstitched.' },
+  { name: "Men's Royal Blue Kurta Pajama (Stitched)", image: '1770359993283-a2c2f386584e', category: "Men's Kurta", price: 599900, stock: 25,
+    description: 'Stitched royal blue cotton kurta with a band collar and a matching pajama. Great for Eid, Jummah and family events.\n\nSize: Medium (chest 42", kurta length 40")\nFabric: cotton blend' },
+  { name: "Men's Kurta with Embellished Waistcoat", image: '1774267230662-575d1f4ec1bd', category: "Men's Kurta", price: 899900, compareAtPrice: 999900, stock: 20,
+    description: 'Lilac kurta pajama paired with a silver embellished waistcoat for a formal look at weddings and Eid.\n\nSize: Medium (chest 40")\nIncludes: kurta, pajama, waistcoat' },
+  { name: 'Kids Purple Eid Kurta Set', image: '1774438023077-d383f623b81c', category: 'Kids', price: 299900, stock: 40, featured: true,
+    description: 'Comfortable purple cotton kurta and shalwar set for boys, with light self-embroidery.\n\nSize: 7–8 years\nFabric: soft cotton\nCare: machine wash cold.' },
+  { name: "Men's Leather Sandals", image: '1585120824848-8a5cd41493d2', category: 'Accessories', price: 349900, stock: 30,
+    description: 'Black and brown leather sandals with a cushioned footbed. Pairs well with shalwar kameez and kurta.\n\nSize: 42 (UK 8)\nUpper: genuine leather' },
 ];
 
 export async function seedIfEmpty(force = false): Promise<void> {

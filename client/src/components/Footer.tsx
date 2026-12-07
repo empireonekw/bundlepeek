@@ -29,7 +29,7 @@ export default function Footer() {
           <h4>Shop</h4>
           <Link to={`/shop?category=${encodeURIComponent("Women's Lawn")}`}>Women’s Lawn</Link>
           <Link to={`/shop?category=${encodeURIComponent("Women's Formal")}`}>Formal Wear</Link>
-          <Link to={`/shop?category=${encodeURIComponent("Men's Shalwar Kameez")}`}>Men</Link>
+          <Link to={`/shop?category=${encodeURIComponent("Men's Kurta")}`}>Men</Link>
           <Link to="/shop?category=Kids">Kids</Link>
           <Link to="/shop">All products</Link>
         </div>

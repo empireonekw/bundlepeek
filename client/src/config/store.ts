@@ -15,10 +15,10 @@ export const store = {
   description:
     'BundlePeak is a Pakistani online clothing store selling women’s lawn, formal and ready-to-wear outfits, men’s shalwar kameez and kurtas, kids’ Eid wear and accessories, delivered nationwide.',
   domain: 'bundlepeak.com',
-  email: 'support@bundlepeak.com',
-  privacyEmail: 'privacy@bundlepeak.com',
-  phone: '+92 300 0000000', // ⚠️ PLACEHOLDER — replace with your real number
-  whatsapp: '+92 300 0000000', // ⚠️ PLACEHOLDER
+  email: 'rankawoffical@gmail.com',
+  privacyEmail: 'rankawoffical@gmail.com',
+  phone: '+92 327 9100000',
+  whatsapp: '+92 327 9100000',
   supportHours: 'Monday–Saturday, 10am–6pm (PKT)',
   address: {
     line1: 'Office 00, Example Plaza', // ⚠️ PLACEHOLDER — replace with your real business address

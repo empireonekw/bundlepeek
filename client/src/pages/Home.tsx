@@ -9,11 +9,14 @@ import { useConfig } from '../context/ConfigContext';
 import type { Paginated, Product } from '../types';
 import { money } from '../utils/format';
 
+/** Free Unsplash License photos (see server/src/seed.ts for credits). Replace with your own shoots. */
+const photo = (id: string, w = 600) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${Math.round((w * 4) / 3)}&fit=crop&crop=faces,center&auto=format&q=80`;
+
 const CATEGORIES = [
-  { label: 'Women’s Lawn', category: "Women's Lawn", image: '/products/lawn-3pc-embroidered.svg' },
-  { label: 'Formal Wear', category: "Women's Formal", image: '/products/chiffon-formal-suit.svg' },
-  { label: 'Men’s Shalwar Kameez', category: "Men's Shalwar Kameez", image: '/products/men-shalwar-kameez.svg' },
-  { label: 'Kids', category: 'Kids', image: '/products/kids-eid-kurta.svg' },
+  { label: 'Women’s Lawn', category: "Women's Lawn", image: photo('1776436817748-f8e10a7e75b0') },
+  { label: 'Formal Wear', category: "Women's Formal", image: photo('1794893552686-6dcb717f20df') },
+  { label: 'Men’s Kurta & Shalwar Kameez', category: "Men's Kurta", image: photo('1770359993283-a2c2f386584e') },
+  { label: 'Kids', category: 'Kids', image: photo('1774438023077-d383f623b81c') },
 ];
 
 export default function Home() {
@@ -38,8 +41,8 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <img src="/products/lawn-3pc-embroidered.svg" alt="" />
-            <img src="/products/men-kurta-pajama.svg" alt="" />
+            <img src={photo('1759840278381-bf7d5e332050', 500)} alt="" />
+            <img src={photo('1774267230662-575d1f4ec1bd', 500)} alt="" />
           </div>
         </div>
       </section>
