@@ -218,8 +218,13 @@ fi
 
 # ---------------------------------------------------------------- 6. checks
 say "6/6 Checking"
-code=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)
-api=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/products" || true)
+# An nginx reload finishes in the background: until it has, the old config answers (with another site's redirect).
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  code=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)
+  api=$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/products" || true)
+  if [ "$code" = 200 ] && [ "$api" = 200 ]; then break; fi
+  sleep 2
+done
 if [ "$code" = 200 ] && [ "$api" = 200 ]; then
   echo "OK   $DOMAIN answers through nginx on port 443 (store and API)"
   echo
