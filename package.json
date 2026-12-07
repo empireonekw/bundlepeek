@@ -1,0 +1,16 @@
+{
+  "name": "mern-shop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MERN + TypeScript e-commerce store with Stripe Checkout",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "start": "NODE_ENV=production npm --prefix server start",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
