@@ -13,10 +13,10 @@ import { money } from '../utils/format';
 const photo = (id: string, w = 600) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${Math.round((w * 4) / 3)}&fit=crop&crop=faces,center&auto=format&q=80`;
 
 const CATEGORIES = [
-  { label: 'Women’s Lawn', category: "Women's Lawn", image: photo('1776436817748-f8e10a7e75b0') },
-  { label: 'Formal Wear', category: "Women's Formal", image: photo('1794893552686-6dcb717f20df') },
-  { label: 'Men’s Kurta & Shalwar Kameez', category: "Men's Kurta", image: photo('1770359993283-a2c2f386584e') },
-  { label: 'Kids', category: 'Kids', image: photo('1774438023077-d383f623b81c') },
+  { label: 'Lawn Suits', category: 'Lawn Suits', image: photo('1776436817748-f8e10a7e75b0') },
+  { label: 'Formal Suits', category: 'Formal Suits', image: photo('1767955694884-d4bf352c23c2') },
+  { label: 'Men’s Suits', category: "Men's Suits", image: photo('1770359993283-a2c2f386584e') },
+  { label: 'Kids Suits', category: 'Kids Suits', image: photo('1774438023077-d383f623b81c') },
 ];
 
 export default function Home() {
